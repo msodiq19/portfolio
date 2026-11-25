@@ -18,36 +18,37 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dmsodiq.xyz"),
-  title: "Sodiq Muhammed — Software Engineer",
+  title: "Sodiq Muhammed — Frontend Engineer (React · TypeScript · Next.js)",
   description:
-    "Software engineer specializing in systems architecture, security-aware frontend development, and scalable web applications. Based in Lagos, Nigeria.",
+    "Frontend engineer building production web applications with React, TypeScript and Next.js. Shipped dashboards and business platforms for fintech, marketing and education clients. Based in Lagos, Nigeria, open to remote roles.",
   keywords: [
     "Sodiq Muhammed",
-    "Software Engineer",
-    "Frontend Developer",
-    "React",
+    "Frontend Engineer",
+    "React Engineer",
     "TypeScript",
     "Next.js",
-    "Systems Architecture",
-    "Lagos Nigeria",
+    "React Developer Lagos",
+    "Frontend Developer Nigeria",
+    "Remote Frontend Engineer",
+    "React TypeScript Next.js",
   ],
   authors: [{ name: "Sodiq Muhammed" }],
   alternates: {
     canonical: "https://dmsodiq.xyz",
   },
   openGraph: {
-    title: "Sodiq Muhammed — Software Engineer",
+    title: "Sodiq Muhammed — Frontend Engineer",
     description:
-      "Software engineer specializing in systems architecture, security-aware frontend development, and scalable web applications.",
+      "I build production web applications with React, TypeScript and Next.js — complex dashboards, business workflows and responsive product interfaces.",
     type: "website",
     locale: "en_US",
     url: "https://dmsodiq.xyz",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sodiq Muhammed — Software Engineer",
+    title: "Sodiq Muhammed — Frontend Engineer",
     description:
-      "Software engineer specializing in systems architecture, security-aware frontend development, and scalable web applications.",
+      "I build production web applications with React, TypeScript and Next.js — complex dashboards, business workflows and responsive product interfaces.",
   },
   robots: {
     index: true,

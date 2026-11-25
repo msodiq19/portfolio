@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { Mail, Phone, MapPin, ExternalLink, ChevronRight, Download, X, Menu, ArrowUpRight, ArrowUp, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin, ExternalLink, ChevronRight, Download, X, Menu, ArrowUpRight, ArrowUp, MessageCircle, Briefcase, Code2 } from "lucide-react";
 
 const Github = ({ size = 24 }: { size?: number }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -16,7 +16,7 @@ const Linkedin = ({ size = 24 }: { size?: number }) => (
   </svg>
 );
 import Link from "next/link";
-import { personalInfo, stats, skills, experiences, projects, education } from "@/data/portfolio";
+import { personalInfo, skills, experiences, projects, education } from "@/data/portfolio";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LatestPosts } from "@/components/blog/LatestPosts";
 import type { BlogPostMeta } from "@/lib/blog";
@@ -111,11 +111,13 @@ export default function HomeClient({ latestPosts }: HomeClientProps) {
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [formSent, setFormSent] = useState(false);
 
+  // One identity only. Previous cycle rotated "Software Engineer / Frontend
+  // Architect / Scalable Systems Builder / Your Next Engineering Hire", which
+  // re-introduced the exact multi-persona problem the site was rebuilt to fix —
+  // and above the fold, where it does the most damage.
   const typedText = useTypingEffect([
-    "Software Engineer",
-    "Frontend Architect",
-    "Scalable Systems Builder",
-    "Your Next Engineering Hire",
+    "Frontend Engineer",
+    "React · TypeScript · Next.js",
   ]);
 
   // Nav scroll effect + scroll-to-top visibility
@@ -290,34 +292,20 @@ export default function HomeClient({ latestPosts }: HomeClientProps) {
 
                 {/* Float cards */}
                 <div className="hero-float-card hero-float-card-1">
-                  <div className="float-card-icon">🏗️</div>
-                  <div className="float-card-value">10+</div>
-                  <div className="float-card-label">Projects Shipped</div>
+                  <div className="float-card-icon"><Briefcase size={20} /></div>
+                  <div className="float-card-value">Frontend</div>
+                  <div className="float-card-label">React · TypeScript · Next.js</div>
                 </div>
 
                 <div className="hero-float-card hero-float-card-2">
-                  <div className="float-card-icon">⚡</div>
-                  <div className="float-card-value">95</div>
-                  <div className="float-card-label">Lighthouse Score</div>
+                  <div className="float-card-icon"><Code2 size={20} /></div>
+                  <div className="float-card-value">Production</div>
+                  <div className="float-card-label">Dashboards &amp; business apps</div>
                 </div>
               </div>
             </div>
           </div>
         </section>
-
-        {/* ═══════════════════════════════════
-            STATS
-        ═══════════════════════════════════ */}
-        <div className="container" style={{ paddingBottom: "80px" }}>
-          <div className="stats-grid">
-            {stats.map((stat) => (
-              <div className="stat-item" key={stat.label}>
-                <div className="stat-value">{stat.value}</div>
-                <div className="stat-label">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
 
         {/* ═══════════════════════════════════
             ABOUT
@@ -328,14 +316,14 @@ export default function HomeClient({ latestPosts }: HomeClientProps) {
             <div>
               <p className="section-label">About Me</p>
               <h2 className="section-title">
-                Building systems that are{" "}
-                <span className="gradient-text">simpler, safer, and reliable</span>
+                I build production web apps with{" "}
+                <span className="gradient-text">React, TypeScript and Next.js</span>
               </h2>
               <p className="section-subtitle" style={{ marginBottom: "24px" }}>
-                I&apos;m a software engineer with a Computer Science degree from the University of Lagos, specializing in building production-grade web systems with deliberate architecture, security-aware design, and a relentless focus on simplification.
+                I&apos;m a frontend engineer with a Computer Science degree from the University of Lagos. I build production web applications — from complex dashboards and business workflows to responsive product interfaces.
               </p>
               <p style={{ fontSize: "15px", color: "var(--text-muted)", lineHeight: 1.8, marginBottom: "32px" }}>
-                My work bridges the gap between product vision and technical execution — from designing RBAC systems and documenting Architecture Decision Records, to hitting 95 Lighthouse scores under low-bandwidth constraints. I believe the best code is the code you don&apos;t need to write.
+                My work spans fintech administration and reporting, marketing automation, and an e-learning platform built for users on low-bandwidth connections. Alongside the interfaces themselves I work on API integration, state management, access control, testing and CI/CD — the engineering around the frontend.
               </p>
 
               {/* Education card */}
@@ -372,13 +360,16 @@ export default function HomeClient({ latestPosts }: HomeClientProps) {
         {/* ═══════════════════════════════════
             EXPERIENCE
         ═══════════════════════════════════ */}
+        {/* ═══════════════════════════════════
+            EXPERIENCE
+        ═══════════════════════════════════ */}
         <Section id="experience" style={{ background: "var(--bg-secondary)" }}>
           <p className="section-label">Experience</p>
           <h2 className="section-title" style={{ marginBottom: "8px" }}>
             Where I&apos;ve built <span className="gradient-text">real things</span>
           </h2>
           <p className="section-subtitle" style={{ marginBottom: "56px" }}>
-            Production systems, architectural decisions, and ownership from day one.
+            Production systems in fintech, marketing, education and logistics — client work, not tutorials.
           </p>
 
           <div className="experience-list">
@@ -414,12 +405,12 @@ export default function HomeClient({ latestPosts }: HomeClientProps) {
             PROJECTS
         ═══════════════════════════════════ */}
         <Section id="projects">
-          <p className="section-label">Projects</p>
+          <p className="section-label">Selected Work</p>
           <h2 className="section-title" style={{ marginBottom: "8px" }}>
-            Shipped work that <span className="gradient-text">matters</span>
+            Professional work first, <span className="gradient-text">personal experiments second</span>
           </h2>
           <p className="section-subtitle" style={{ marginBottom: "40px" }}>
-            From enterprise platforms to real-time collaboration tools — all production, all owned end-to-end.
+            Case studies and client platforms first — these are based on real production systems and real users.
           </p>
 
           {/* Filters */}
@@ -474,7 +465,7 @@ export default function HomeClient({ latestPosts }: HomeClientProps) {
                         style={{ fontSize: "13px", padding: "9px 18px" }}
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <ExternalLink size={14} /> {project.category === "Architecture Docs" ? "Read Article" : "Live"}
+                        <ExternalLink size={14} /> Read Case Study
                       </a>
                     )}
                     {project.private ? (
@@ -548,7 +539,7 @@ export default function HomeClient({ latestPosts }: HomeClientProps) {
                         className="btn btn-outline"
                         style={{ fontSize: "13px", padding: "8px 14px", flex: 1, justifyContent: "center" }}
                       >
-                        <ArrowUpRight size={14} /> {project.category === "Architecture Docs" ? "Read Article" : "Live Demo"}
+                        <ArrowUpRight size={14} /> Live Demo
                       </a>
                     )}
                   </div>

@@ -1,8 +1,8 @@
 export const personalInfo = {
     name: "Sodiq Muhammed",
-    title: "Software Engineer",
-    tagline: "Systems · Architecture · Security-Minded",
-    bio: "Software engineer with a strong computer science foundation and a bias toward first-principles reasoning. I design simple, scalable systems by making deliberate architectural and security tradeoffs, taking ownership from problem definition through execution.",
+    title: "Frontend Engineer",
+    tagline: "React · TypeScript · Next.js",
+    bio: "I build production web applications with React, TypeScript, and Next.js — from complex dashboards and business workflows to responsive product interfaces.",
     location: "Lagos, Nigeria",
     email: "muhammedsodiq2018@gmail.com",
     phone: "+234 813 508 4641",
@@ -11,217 +11,182 @@ export const personalInfo = {
     availability: "Open to opportunities",
 };
 
-export const stats = [
-    { value: "3+", label: "Years Experience" },
-    { value: "10+", label: "Projects Shipped" },
-    { value: "5+", label: "Happy Clients" },
-    { value: "15+", label: "Technologies" },
-];
+/**
+ * No stats band. Previous versions claimed "3+ Years Experience", "10+ Projects
+ * Shipped", "5+ Happy Clients", and an attempted non-numeric replacement
+ * ("2022 / First Client-Paid Role", "Production / What I Work On", "Remote /
+ * Available For") that needed a full sentence to decode. Every version cost the
+ * recruiter more effort than it returned. Section removed deliberately.
+ */
 
+/** Frontend made visually dominant, per the skills regrouping. */
 export const skills = [
     { category: "Languages", items: ["TypeScript", "JavaScript", "Python", "PHP"] },
     {
         category: "Frontend",
-        items: ["React", "Next.js", "Vue.js", "Nuxt.js", "HTML5", "CSS3/SCSS"],
+        items: ["React", "Next.js", "HTML", "CSS", "Tailwind CSS", "SWR", "RTK Query"],
     },
-    {
-        category: "Architecture",
-        items: ["System Design", "RBAC", "OAuth2", "REST APIs", "ADR", "Service Boundaries"],
-    },
-    {
-        category: "Backend & Infra",
-        items: ["Node.js", "Laravel", "Docker", "CI/CD", "Firebase", "Supabase"],
-    },
-    {
-        category: "Tools",
-        items: ["Git", "Figma", "Redux", "SWR", "React Query", "Zustand"],
-    },
+    { category: "Backend & Data", items: ["Node.js", "REST APIs", "PostgreSQL", "MySQL", "Laravel"] },
+    { category: "Testing", items: ["Vitest", "React Testing Library"] },
+    { category: "Tools", items: ["Git", "GitHub", "Bitbucket Pipelines", "GitHub Actions", "Vite", "Docker"] },
 ];
 
 export const experiences = [
     {
-        company: "4Runner Global Services",
-        role: "Software Engineer",
-        period: "2022 – 2023, 2026 – Present",
-        type: "Client Project · Remote",
+        company: "QuantumSphere Technologies Ltd",
+        role: "Frontend Developer (Contract)",
+        period: "Jan 2023 – Aug 2026",
+        type: "Contract · Remote",
         description:
-            "Initially built the web presence for 4Runner Global Services in 2022. Returned in 2026 to rebuild with a modern internal operations dashboard and redesigned landing page.",
+            "Frontend delivery across fintech, marketing and internal operations platforms, delivered as contracts through QuantumSphere Technologies Ltd.",
         highlights: [
-            "Built original web platform in 2022–2023",
-            "Returned in 2026 to redesign and rebuild from scratch",
-            "Building internal dashboard for managing operations and service delivery",
-            "Developed responsive landing page driving client acquisition",
-            "End-to-end ownership from UI/UX to deployment",
+            "Led frontend development of the MonieTracka fintech admin dashboard: financial reporting, data visualization and operational interfaces over transaction data; defined and maintained API contracts with backend developers.",
+            "Delivered the Simestra Marketing Platform frontend as a subcontract: a service layer normalizing backend responses, a Redux-to-SWR migration, role-based access control across 15+ resource types and four user roles, automated tests, and Architecture Decision Records.",
+            "Delivered 4Runner Global Services work through QuantumSphere: rebuilt the internal operations dashboard and redesigned the landing page, owning requirements, UI/UX, implementation and deployment.",
+            "Consolidated multi-stream filter logic into a memoized computation pipeline over large financial datasets and fixed state-sync loops.",
+            "Automated frontend deployment workflows with Bitbucket Pipelines.",
         ],
-        tags: ["Next.js", "TypeScript", "Dashboard", "Landing Page"],
+        tags: ["React", "TypeScript", "Dashboard", "Fintech", "CI/CD"],
     },
     {
-        company: "Simestra",
-        role: "Software Engineer",
-        period: "2025",
-        type: "Client Project · Remote",
+        company: "Freelance",
+        role: "Frontend / Software Engineer",
+        period: "Jan 2022 – Present",
+        type: "Independent · Remote",
         description:
-            "Architected and built a production-grade marketing automation system used by enterprise clients. Led architectural decisions from service layer separation to RBAC design.",
+            "Client-paid work across business websites, dashboards, internal tools and a contract e-learning platform. People paid me to build software.",
         highlights: [
-            "Designed layered architecture reducing API coupling by ~60%",
-            "Migrated Redux to SWR after tradeoff analysis, cutting boilerplate by ~85%",
-            "Implemented fine-grained RBAC across 15+ resource types",
-            "Authored Architecture Decision Records (ADRs) for future evolution",
-            "Achieved ~70% coverage on critical flows via integration testing",
+            "Delivered a contract engagement for Excellent Link Academy (Mar 2025 – Oct 2025): built a responsive e-learning platform for low-bandwidth users, redesigned dashboard data flow to cut redundant API requests, and traced intermittent payment-enrolment failures to a session/queue race condition.",
+            "Built real-time fleet analytics interfaces for logistics operations using live GPS and telemetry data.",
+            "Built internal monitoring tools for operational teams working under constrained network conditions.",
+            "Built client-facing websites, dashboards and internal business tools using React, TypeScript and modern web technologies.",
         ],
-        tags: ["React", "TypeScript", "RBAC", "OAuth2", "ADR"],
-    },
-    {
-        company: "Excellent Link Academy",
-        role: "Software Engineer",
-        period: "2025",
-        type: "Contract · Lagos",
-        description:
-            "Built an e-learning platform optimized for low-bandwidth and mobile-first environments, achieving a 95 Lighthouse score on slow 3G connections.",
-        highlights: [
-            "Achieved 95 Lighthouse score on mobile networks",
-            "Implemented SEO-friendly SSR while maintaining CSR flexibility",
-            "Reduced redundant API calls by ~40% via smart caching strategies",
-            "Mobile-first responsive design across all device sizes",
-        ],
-        tags: ["Next.js", "SSR", "Performance", "SEO", "TypeScript"],
-    },
-    {
-        company: "QuantumSphere Technologies",
-        role: "Software Engineer",
-        period: "2023 – 2024",
-        type: "Remote Contract",
-        description:
-            "Led frontend development of an internal admin dashboard for a fintech platform, integrating multiple backend services and stabilizing API contracts.",
-        highlights: [
-            "Led development of admin dashboard integrating multiple REST APIs",
-            "Defined stable API contracts with backend engineers",
-            "Set up CI/CD pipelines reducing manual deployment errors",
-            "Participated in code reviews in a fully remote team",
-        ],
-        tags: ["React", "REST APIs", "CI/CD", "Docker", "Fintech"],
+        tags: ["React", "TypeScript", "Dashboard", "Real-time"],
     },
 ];
 
 export const projects = [
     {
         id: 1,
-        title: "Simestra Marketing Platform",
-        category: "Enterprise SaaS",
-        description:
-            "Production-grade marketing automation system for enterprise clients. Built with strict service boundaries, fine-grained RBAC, and comprehensive Architecture Decision Records.",
-        longDescription:
-            "A complex enterprise marketing platform with layered architecture, OAuth security model, RBAC across 15+ resource types, and full ADR documentation covering tradeoffs and evolution paths.",
-        tags: ["React", "TypeScript", "RBAC", "OAuth2", "SWR"],
-        image: "/Simestra.jpg",
-        github: null,
-        live: null,
-        private: true,
-        visible: true,
-        featured: true,
-        metrics: ["~60% API coupling reduction", "~85% boilerplate reduction", "~70% test coverage"],
-    },
-    {
-        id: 2,
         title: "Marketing Platform Architecture",
-        category: "Architecture Docs",
+        category: "Case Study · Professional Engineering",
         description:
-            "12,000-word architectural case study documenting 5 key decisions including service layer separation, state management strategy, and RBAC permission design with ADRs.",
+            "How I handled a changing API, state management, access control, testing and frontend architecture in a real production system.",
         longDescription:
-            "Comprehensive architectural documentation demonstrating senior-level system design thinking. Covers tradeoffs, rejected alternatives, OAuth security model, and future evolution paths.",
-        tags: ["System Design", "ADR", "Technical Writing", "Architecture"],
+            "A case study of the Simestra marketing platform frontend. The API responses changed often, server state was tangled with client state, and access control had to work across many resource types and four roles. This documents how that was structured, what was tested, and which decisions were recorded as ADRs — and why.",
+        tags: ["System Design", "State Management", "RBAC", "Testing", "Technical Writing"],
         image: "/Simestra.jpg",
         github: "https://github.com/msodiq19/marketing-platform-architecture",
         live: "https://dmsodiq.xyz/blog/what-i-stopped-doing-in-react",
         private: false,
         visible: true,
-        featured: false,
-        metrics: ["5 architectural decisions", "12,000+ word case study", "Published ADRs"],
+        featured: true,
+        metrics: ["Real production system", "State management", "Access control", "Testing"],
     },
     {
-        id: 3,
-        title: "4Runner Global Services",
-        category: "Enterprise",
+        id: 2,
+        title: "Simestra Marketing Platform",
+        category: "Production Work · Enterprise SaaS",
         description:
-            "Internal operations dashboard and public landing page for 4Runner Global Services. Originally built in 2022, now being rebuilt in 2026 with a modern stack and improved UX.",
+            "Production marketing automation platform supporting multi-channel campaign workflows.",
         longDescription:
-            "Long-standing client relationship — first built the web platform in 2022–2023, then returned in 2026 to modernize the internal dashboard and redesign the landing page from scratch.",
-        tags: ["Next.js", "TypeScript", "Dashboard", "Landing Page"],
-        image: "/4Runner-Global-Services.png",
+            "Client project delivered through QuantumSphere Technologies Ltd. I built and maintained the frontend: a service layer that normalized backend responses, a migration of server-state management from Redux to SWR, and role-based access control across 15+ resource types and four user roles. Also added automated tests and documented architectural decisions as ADRs.",
+        tags: ["React", "TypeScript", "SWR", "RBAC", "REST APIs"],
+        image: "/Simestra.jpg",
         github: null,
         live: null,
         private: true,
         visible: true,
         featured: true,
-        metrics: ["Internal dashboard", "Landing page", "Active development"],
+        metrics: ["Client project", "Multi-channel workflows", "RBAC across 15+ resources"],
+    },
+    {
+        id: 3,
+        title: "MonieTracka",
+        category: "Production Work · Fintech",
+        description:
+            "Fintech administration and reporting platform. Frontend lead: financial reporting, data visualization, and operational interfaces.",
+        longDescription:
+            "Internal fintech admin dashboard at QuantumSphere Technologies. I led the frontend — reporting and data visualization over transaction and financial data, with deployment automated through Bitbucket Pipelines and API contracts defined alongside backend developers.",
+        tags: ["React", "TypeScript", "Data Visualization", "CI/CD"],
+        image: "/DamitolFinPlus.png",
+        github: null,
+        live: null,
+        private: true,
+        visible: true,
+        featured: true,
+        metrics: ["Fintech", "Reporting & visualization", "Bitbucket Pipelines"],
     },
     {
         id: 4,
-        title: "Res3archSync Platform",
-        category: "Hackathon · Real-time",
+        title: "Excellent Link Academy",
+        category: "Production Work · Education",
         description:
-            "Real-time academic co-authoring platform built during a hackathon. Uses CRDTs (Yjs) and WebSockets for collaborative editing with JWT-secured multi-user sessions.",
+            "Low-bandwidth e-learning platform built with React, Inertia, Laravel and Tailwind CSS.",
         longDescription:
-            "Collaborative research platform architected around CRDTs for conflict-free real-time editing. Balances consistency, latency, and complexity with a focus on practical offline-first patterns.",
-        tags: ["React", "WebSockets", "CRDTs", "Yjs", "JWT"],
-        image: "/research-sync.png",
-        github: "https://github.com/msodiq19",
-        live: null,
-        private: true,
-        visible: false,
-        featured: false,
-        metrics: ["Real-time collaboration", "CRDT-based sync", "JWT sessions"],
-    },
-    {
-        id: 5,
-        title: "Last Message",
-        category: "Web App",
-        description:
-            "A zero-knowledge privacy tool — a dead-man's-switch messaging system where the server never sees plaintext data. All encryption happens client-side using AES-GCM via the Web Crypto API.",
-        longDescription:
-            "Designed a trust model where the server acts purely as an encrypted storage layer with no access to message content. Features token-based identity (no accounts or sessions) and idempotent release logic to prevent duplicate delivery under failure conditions.",
-        tags: ["Next.js", "TypeScript", "Web Crypto API", "AES-GCM", "Zero-Knowledge"],
-        image: "/last-message.png",
-        github: "https://github.com/msodiq19/last-message-web.git",
-        live: "https://last-message.dmsodiq.xyz",
-        private: false,
-        visible: true,
-        featured: true,
-        metrics: ["Client-side encryption", "No accounts needed", "Zero-knowledge server"],
-    },
-    {
-        id: 6,
-        title: "DailyBlueprints",
-        category: "Web App",
-        description:
-            "A productivity and planning web app for daily goals and task management. Designed with simplicity and usability at the forefront.",
-        longDescription:
-            "A clean, focused productivity tool that helps users plan and track daily goals. Built and shipped as a live product accessible on the web.",
-        tags: ["Next.js", "TypeScript", "Productivity", "Web App"],
-        image: "/DailyBlueprints.png",
-        github: "https://github.com/msodiq19",
-        live: "https://dailybluprints.dmsodiq.xyz",
-        private: false,
-        visible: true,
-        featured: false,
-        metrics: ["Live product", "Task management", "Deployed"],
-    },
-    {
-        id: 7,
-        title: "E-Learning Platform",
-        category: "Education",
-        description:
-            "Full-featured e-learning platform for Excellent Link Academy. Optimized for low-bandwidth environments achieving 95 Lighthouse score on 3G connections.",
-        longDescription:
-            "Mobile-first e-learning platform with SSR for SEO, smart API caching reducing calls by ~40%, and performance optimization achieving near-perfect Lighthouse scores in constrained environments.",
-        tags: ["Next.js", "TypeScript", "SSR", "Performance"],
+            "Freelance contract work for a training academy. Most students access course material on mobile data, so performance was a product requirement rather than an optimization pass. I redesigned dashboard data flow to cut redundant API requests and improved initial page-load performance.",
+        tags: ["React", "Inertia", "Laravel", "Tailwind CSS"],
         image: "/Home-Excellent-Link-Academy.png",
         github: null,
         live: null,
         private: true,
         visible: true,
+        featured: true,
+        metrics: ["Low-bandwidth users", "Redesigned data flow", "Contract"],
+    },
+    {
+        id: 5,
+        title: "Res3archSync",
+        category: "Real-Time Collaborative Web Application",
+        description:
+            "Real-time collaborative web application built around CRDTs (Yjs) and WebSockets for conflict-free multi-user editing.",
+        longDescription:
+            "Built during a hackathon to understand what happens below the API layer. Yjs CRDTs handle convergence between clients without a central lock, WebSockets carry the sync messages. The interesting work is in the tradeoffs between consistency guarantees, latency, and the complexity a team takes on by adopting them.",
+        tags: ["React", "TypeScript", "Yjs", "WebSockets"],
+        image: "/research-sync.png",
+        github: "https://github.com/msodiq19",
+        live: null,
+        private: false,
+        visible: true,
         featured: false,
-        metrics: ["95 Lighthouse score", "~40% fewer API calls", "Mobile-first"],
+        metrics: ["Conflict-free sync", "Multi-user", "WebSockets"],
+    },
+    {
+        id: 6,
+        title: "In Case",
+        category: "Web App · Privacy Engineering",
+        description:
+            "Security-conscious frontend engineering: a zero-knowledge delivery tool where the server never sees plaintext. All encryption happens client-side with AES-GCM via the Web Crypto API.",
+        longDescription:
+            "An experiment in designing a trust model rather than an interface. The server is a storage layer with no access to message content, identity is token-based with no accounts, and key material is handed over in the URL fragment so it never reaches server logs. Idempotent release logic handles duplicate delivery under failure conditions.",
+        tags: ["Next.js", "TypeScript", "Web Crypto API", "AES-GCM"],
+        image: "/last-message.png",
+        github: "https://github.com/msodiq19/last-message-web",
+        live: "https://last-message.dmsodiq.xyz",
+        private: false,
+        visible: true,
+        featured: false,
+        metrics: ["Client-side encryption", "Zero-knowledge server", "No accounts"],
+    },
+    {
+        id: 7,
+        title: "DailyBlueprints",
+        category: "Web App · Product",
+        description:
+            "A shipped productivity and planning web app for daily goals and task management.",
+        longDescription:
+            "A clean, focused tool for planning and tracking daily goals. Live and publicly accessible — built and shipped as a real product rather than a tutorial.",
+        tags: ["Next.js", "TypeScript", "Productivity", "Deployed"],
+        image: "/DailyBlueprints.png",
+        github: "https://github.com/msodiq19",
+        // NOTE: the Vercel subdomain is misspelled ("dailybluprints"). The
+        // correctly-spelled host returns 404. Link the deployed URL, or rename
+        // the subdomain in Vercel and update this plus application-materials/github.md.
+        live: "https://dailybluprints.dmsodiq.xyz",
+        private: false,
+        visible: true,
+        featured: false,
+        metrics: ["Live product", "Deployed"],
     },
 ];
 

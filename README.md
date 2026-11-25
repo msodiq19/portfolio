@@ -1,6 +1,7 @@
 # dmsodiq.xyz — Personal Portfolio
 
-Personal portfolio website for **Muhammed Sodiq**, a software engineer focused on systems, architecture, and security-minded development.
+Personal portfolio website for **Sodiq Muhammed**, a frontend engineer building production web
+applications with React, TypeScript and Next.js.
 
 **Live:** [dmsodiq.xyz](https://dmsodiq.xyz)
 

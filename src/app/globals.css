@@ -575,7 +575,10 @@ section {
 
 .float-card-icon {
   font-size: 18px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  color: var(--accent-cyan);
 }
 
 .float-card-value {
