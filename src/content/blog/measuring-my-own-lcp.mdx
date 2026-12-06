@@ -1,0 +1,176 @@
+---
+title: "The largest element on my homepage was a paragraph, and it took 9.5 seconds"
+description: "A job ad asked for measured Core Web Vitals, so I measured mine. The instrument found a 9.5 second LCP, a wrong hypothesis I spent an hour on, and a font setting doing more damage than any image on the page."
+date: "2026-12-06"
+tags: ["Performance", "Core Web Vitals", "Next.js", "React", "Fonts"]
+published: true
+---
+
+A frontend role I looked at last week asked for someone who can talk about Core Web Vitals with numbers. I had never measured my own site. I build other people's pages for a living and shipped mine on vibes, so I measured it.
+
+The headline was taking 9.5 seconds to become the largest painted element on a throttled phone. The page has one image, 27 KB, already properly sized. The image was not the problem. A font setting was.
+
+## The instrument
+
+I could not install Lighthouse on this machine (no network for the npm registry that day), so I wrote the measurement I actually wanted: a Playwright script that drives Chrome over CDP and reads the raw performance entries.
+
+It emulates a Moto G Power at 412 by 823, device pixel ratio 2.625, Fast 3G (1.6 Mbps down, 150 ms RTT) and a 4x CPU throttle. That is roughly Lighthouse's mobile profile. It records:
+
+- FCP and LCP, including every intermediate LCP candidate and which element produced it
+- CLS, with each shift and its timing
+- long tasks, so total blocking time is computed from real entries
+- Long Animation Frames, which split a frame into script time and style/layout time
+- every resource, by type, transfer size and decoded size
+- one interaction, to see event timing on a real control
+
+The script is in the repo at `scripts/perf-measure.mjs`. It writes a JSON file per run, so a claim about a number can always be traced back to the run that produced it.
+
+One thing I got wrong at first: the default headless Chromium on this machine renders through SwiftShader, a software GPU. Paint numbers from that mode are meaningless. Passing `--use-angle=d3d11` gives the real Intel UHD 620, and the JSON records which renderer was used, so a run can never be mistaken for another.
+
+## The first read
+
+Median of three runs, before any changes:
+
+| Metric | Value |
+| --- | --- |
+| LCP | 9.5 s |
+| FCP | 1.8 s |
+| Total blocking time | 8.0 s |
+| CLS | 0.002 |
+| Requests | 20 |
+| Transferred | 295 KB |
+| JavaScript, decoded | 493 KB |
+
+The LCP element was `p.hero-description`, the one-line bio under the headline. A paragraph of text, 39,312 square pixels, painted at 2.7 seconds.
+
+But the LCP entry did not stop there. The candidate list from one run:
+
+```
+hero-name          19,758 px²   at 2052 ms
+hero-description   39,312 px²   at 2668 ms
+hero-description   39,648 px²   at 9212 ms
+```
+
+Same element, three registrations, the last one 6.5 seconds after the second. LCP takes the last one, so the score was 9.2 seconds for a paragraph that had been on screen since 2.7.
+
+The size changed by 336 square pixels, less than one percent. That is not a layout bug. That is a different font.
+
+## The wrong hypothesis
+
+I had a typewriter effect on the hero headline, implemented as a hook inside the page component. Every character was a state update on the component that renders the nav, hero, about, experience, seven project cards, contact form and footer. About 600 nodes re-rendered every 60 milliseconds, forever.
+
+That looked like the obvious culprit: a main thread that never goes idle cannot paint a font swap. So I moved the animation into its own leaf component, server-rendered the first word, and made it respect `prefers-reduced-motion`. While I was in there I also dropped a second webfont that only styled labels and numbers.
+
+LCP went from 9.5 seconds to 2.7. Nice result, wrong explanation.
+
+To check which change did it, I reverted only the font configuration and kept the typewriter refactor, then rebuilt and measured three more runs.
+
+| Build | LCP (median of 3) |
+| --- | --- |
+| Original | 9.5 s (9.3 to 10.0) |
+| Typewriter refactor, old fonts | 10.3 s |
+| Final build | 2.7 s (2.1 to 3.4) |
+
+The typewriter refactor did nothing for LCP. The font change did all of it. I would have shipped a blog post claiming the opposite if I had not split the two variables.
+
+## What was actually happening
+
+The font pipeline was starved, not slow. A probe injected before load recorded when the font became usable versus when the swap was painted:
+
+```
+LCP candidate  hero-description  39,312 px²  at 2668 ms
+document.fonts.ready                        at 6558 ms
+document.fonts.check("16px Inter")  true    at 7018 ms
+load event                                  at 6963 ms
+LCP candidate  hero-description  39,648 px²  at 9212 ms
+```
+
+The page had finished loading at 7.0 seconds. The font was available at 7.0 seconds. The swap happened at 9.2 seconds, because a swap needs style and layout on the main thread, and the main thread was busy for eight of those seconds.
+
+`font-display: swap` is the usual advice, and it is good advice when the font arrives late. Here the font arrived reasonably and the *paint* was late. Swap promises a fallback render and then replaces it, which means the paragraph gets painted twice, with two slightly different boxes. The second paint is a new, marginally larger LCP candidate, and the clock restarts.
+
+The fix is three words:
+
+```ts
+const inter = Inter({
+  subsets: ["latin"],
+  display: "optional",
+  variable: "--font-inter",
+});
+```
+
+`optional` gives the font a very short window to arrive. If it misses that window, the page keeps the fallback for that visit and the font is used on the next one. There is no swap, so the paragraph is registered once, at its first paint, and no later paint can replace it.
+
+Every run of the final build shows the same shape: `nav-logo` first at under a second, then `hero-description` once at 39,312 square pixels, and nothing after it. Every run of the original build shows the paragraph twice, at 39,312 and then 39,648.
+
+That is a real tradeoff and I want to be honest about it: a first-time visitor on a slow connection sees the system sans instead of Inter. The alternatives are to preload a smaller subset so Inter wins the first paint, or to make the main thread available early enough that the swap can happen in the first second. The second option is the one worth doing, and it is the next section.
+
+## What else changed
+
+- The mono webfont is gone. Labels and numbers now use the system mono stack, which saved 40 KB on the runs where it was fetched at all.
+- The hero headline is rendered on the server as a real sentence, so it exists in the HTML before hydration. The animation starts from there instead of growing out of an empty string.
+- The typewriter now owns its own state in `src/components/Typewriter.tsx`. A keystroke re-renders one span, not the page.
+- With `prefers-reduced-motion: reduce`, the headline is static. Verified: the text does not change after four seconds.
+- The blinking cursor had been invisible since I wrote it. The selector that clips the headline gradient to the text was also clipping an empty 2.5px span to nothing. A more specific rule fixed it.
+
+## The six seconds still on the table
+
+Blocking time went from 8.0 to 6.9 seconds. That is not a win, that is the same problem with better manners. Long Animation Frames say where it goes:
+
+| | Time |
+| --- | --- |
+| Total blocking | 4.7 to 5.0 s |
+| Style and layout | 3.1 to 3.6 s |
+| Script | 1.6 to 2.1 s |
+
+Most of the remaining cost is the browser styling and laying out the first render, not React executing JavaScript. So I tested three cheap hypotheses by injecting CSS into the document response, no rebuild needed:
+
+| Experiment | TBT (two runs) |
+| --- | --- |
+| Remove the two blurred decorative orbs | 7.4 s, 5.2 s |
+| Remove the reveal-on-scroll transitions | 5.7 s, 6.5 s |
+| `prefers-reduced-motion` on (typing loop fully off) | 5.3 s, 7.6 s |
+
+All three sit inside the noise band of the baseline. None of them is the cause, and the third one confirms the typewriter no longer costs anything measurable. For reference, with no CPU throttling the same page blocks for 270 to 385 milliseconds, so the 4x profile is exaggerating a real cost rather than inventing one.
+
+What is left is structural: `HomeClient.tsx` was a single `"use client"` component that rendered the entire page, so 492 KB of decoded JavaScript hydrated sections that never become interactive.
+
+## The hydration split did less than I expected
+
+I moved the page to a server component and kept six small client islands: the nav, the typewriter, the project filter, the contact form, the floating buttons, and the scroll-reveal observer. Every project card is now static HTML with `data-` attributes, and the filter only toggles their display.
+
+The page-specific JavaScript chunk fell from 48.6 KB decoded to 14.4 KB. Total decoded JavaScript went from 492 KB to 457 KB, and transfer from 155 KB to 145 KB. The HTML grew from 68 KB to 133 KB (13 KB to 21 KB compressed) because the content now ships in the document instead of being rendered on the client.
+
+Then I measured it again.
+
+| | Before split | After split |
+| --- | --- | --- |
+| LCP (median) | 2.7 s | 2.0 s |
+| TBT (median) | 6.9 s | 7.1 s |
+| Style and layout (LoAF) | 4.2 s | 4.7 s |
+| Script (LoAF) | 2.5 s | 2.1 s |
+| Decoded JS | 492 KB | 457 KB |
+| HTML | 68 KB | 133 KB |
+
+The before column is a median of three runs and the after column a median of five, because the spread on this machine is wide enough that three was not convincing.
+
+Script time dropped by about 400 ms. Total blocking time did not move, because the browser was never waiting on React. It was waiting on itself, styling and laying out a long document. The remaining 420 KB of JavaScript is the shared React and Next.js runtime, and no page-level refactor removes that.
+
+The split is still worth keeping. The content is real HTML for crawlers and for the first paint, the page chunk is a third of its old size, and the islands are easier to reason about. But it is not a TBT fix, and I would have claimed it was if I had only looked at the bundle size.
+
+## One experiment that worked and one I rejected
+
+`content-visibility: auto` on the below-fold sections skips style and layout for content that is off-screen. Injected as a test, it took TBT from 7.1 to 5.2 seconds and style/layout from 4.7 to 3.0 seconds. That is the biggest single win in this whole exercise.
+
+I did not ship it. With `contain-intrinsic-size: auto 1000px`, the browser guesses each section's height until it renders it. Clicking the Contact link landed 924 pixels short of the section, and on mobile a scroll to the bottom stopped at 7,427 pixels while the document grew to 11,962 as sections rendered. Correct intrinsic sizes would have to be measured per section and per breakpoint, and they would go stale the moment the content changed.
+
+So the numbers say the remaining cost is layout, and the safe fix is to make the document cheaper to lay out rather than to skip parts of it. That means fewer nested cards, fewer shadows and gradients on large surfaces, and less DOM. It is slower work than adding one CSS property, and it is the next thing I will measure.
+
+## Reproduce it
+
+```
+node scripts/perf-measure.mjs https://www.dmsodiq.xyz baseline
+PERF_BLOCK_JS=1 node scripts/perf-measure.mjs https://www.dmsodiq.xyz baseline-nojs
+```
+
+The script emulates the device, throttles the CPU, writes `perf/<label>.json` with every entry it used, and prints a one-screen summary. `PERF_BLOCK_JS` aborts script requests, which is how I separated rendering cost from JavaScript cost. If you run it on your own site, check the LCP candidate list before you optimize anything. I spent an hour on the wrong component because I trusted a plausible story instead of a second measurement.

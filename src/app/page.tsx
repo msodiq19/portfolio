@@ -1,7 +1,7 @@
 import { getLatestPosts } from "@/lib/blog";
-import HomeClient from "./HomeClient";
+import HomePage from "./HomePage";
 
 export default function Home() {
   const latestPosts = getLatestPosts(3);
-  return <HomeClient latestPosts={latestPosts} />;
+  return <HomePage latestPosts={latestPosts} />;
 }

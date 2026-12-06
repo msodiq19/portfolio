@@ -39,6 +39,10 @@
   /* Transitions */
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* System mono stack. This used to point at a loaded JetBrains Mono webfont,
+     which cost a second font file for labels and numbers. */
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 [data-theme="light"] {
@@ -424,6 +428,7 @@ section {
   color: #34d399;
   margin-bottom: 32px;
   font-weight: 500;
+  text-decoration: none;
 }
 
 .hero-badge-dot {
@@ -1130,6 +1135,15 @@ section {
   vertical-align: text-bottom;
   border-radius: 1px;
   animation: blink 0.75s ease-in-out infinite;
+}
+
+/* `.hero-title span` clips its background to the text for the gradient. The
+   cursor is an empty span, so that rule clipped it out of existence. */
+.hero-title .cursor {
+  background: var(--accent-cyan);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
 }
 
 /* ─── Scroll Reveal ─── */
