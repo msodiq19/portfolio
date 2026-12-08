@@ -166,6 +166,8 @@ I did not ship it. With `contain-intrinsic-size: auto 1000px`, the browser guess
 
 So the numbers say the remaining cost is layout, and the safe fix is to make the document cheaper to lay out rather than to skip parts of it. That means fewer nested cards, fewer shadows and gradients on large surfaces, and less DOM. It is slower work than adding one CSS property, and it is the next thing I will measure.
 
+**Update, 8 December 2026.** I upgraded Next.js from 16.2.1 to 16.5.1 for security fixes. On the same harness the site now reports about 1.4 s LCP and 2.8 s TBT. Most of the TBT drop comes from the new router no longer firing the duplicate blog-route prefetch and hydration that the old build did during the measurement window, not from a change to the page itself. The layout cost described above is still there.
+
 ## Reproduce it
 
 ```
